@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "twittercrawler"
+version = "0.1.0"
+description = "Standalone Twitter/X crawling scaffold built on Botasaurus."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+  { name = "adlio" }
+]
+dependencies = [
+  "botasaurus>=4.0.97",
+  "beautifulsoup4>=4.14.0",
+  "lxml>=6.1.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=9.0.0",
+  "pytest-cov>=7.0.0"
+]
+
+[project.scripts]
+twittercrawler = "twittercrawler.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/twittercrawler"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --cov=twittercrawler --cov-report=term-missing"
+testpaths = ["tests"]
+pythonpath = ["src"]
