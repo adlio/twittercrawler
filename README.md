@@ -11,6 +11,7 @@ This repository was bootstrapped by auditing `/home/aaron/Repos/tampermonkey-cra
 - `src/twittercrawler/cli.py`: small command-line entrypoint exposed as `twittercrawler`.
 - `tests/fixtures/`: offline HTML fixtures that let tests run headlessly without hitting X.
 - `docs/migration-audit.md`: notes from the source-repo audit.
+- `docs/architecture.md`: module layout and runtime/test strategy.
 
 ## Architecture
 
